@@ -1,0 +1,62 @@
+# Welcome to the git-commands wiki!
+
+>git config --global user.name "frank barthold"
+>git config --global user.email "frankbarthold@mail.com"
+
+>git init
+
+Repositorie ohne WorkTreee
+>git init --bare 
+
+>git add index.html
+
+>git commit -m "Erste Version" index.html
+
+Git erlaubt die Untersuchung eines einzelnen Commits - ohne weitere Argumente ist das der aktuellste:
+>git show
+
+## Aliase einrichten
+>git config --global alias.st status
+>git config --global alias.ci commit
+>git config --global alias.br branch
+>git config --global alias.co checkout
+>git config --global alias.df diff
+>git config --global alias.he help
+>git config --global alias.cl clone
+
+## Farbe einstellen
+>git config --global color.ui auto
+
+## Zeichensätze einstellen
+>git config i18n.commitEncoding ISO-8859-1
+
+## Automatische Fehlerkorrektur
+Bei Vertippern wird angewiesen das Kommando nach Möglichkeit nach einer Sekunde zu korrigieren und auszuführen
+>git config --global help.autocorrect 10
+
+## Git grep
+Die Grep-Implementation von Git unterstützt alle gängigen Flags,die auch in GNU Grep vorhanden sind. Allerdings ist ein Aufruf git grep in der Regel um eine Größenordnun schneller, da Git durch die Objektdatenank sowie das Multithread-Desing des Kommandos wesentliche Performance-Vorteile hat.
+>git grep border-color -- '*.css'
+
+### Alternativer Alias im Stile von ack
+git config alias.ack '!git -c color.grep.filename="green bold" -c color.grep.match="black yellow" -c color.linenumber="yellow bold" grep -n --break --heading --color=always --untracked
+
+## Optionen für Git-Log
+>git log --oneline   
+>git log --short  
+>git log --medium  
+>git log --full  
+>git log --fuller
+>git log --email
+>git log --format
+## Suchoptionen für Git-Log
+>git log --since='yesterday'
+>git log --author='Frank Barthol' --since='yesterday'
+
+## Plumbing Kommando ls-tree
+Es entspricht einem ls -l, nur eben in der Objektdatebank von git
+>git ls-tree --abbrev=7
+
+## Branches visualisieren
+>gitk --all
+>git
