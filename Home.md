@@ -1,6 +1,7 @@
 # Welcome to the git-commands wiki!
 
 >git config --global user.name "frank barthold"
+
 >git config --global user.email "frankbarthold@mail.com"
 
 >git init
@@ -49,6 +50,7 @@ git config alias.ack '!git -c color.grep.filename="green bold" -c color.grep.mat
 >git log --fuller
 >git log --email
 >git log --format
+
 ## Suchoptionen für Git-Log
 >git log --since='yesterday'
 >git log --author='Frank Barthol' --since='yesterday'
@@ -60,3 +62,30 @@ Es entspricht einem ls -l, nur eben in der Objektdatebank von git
 ## Branches visualisieren
 >gitk --all
 >git
+
+
+## Git .Ignore
+Git bietet verschiedenen Ebene, um Dateien zu ignorieren:
+
+* benutzerspezifische Einstellung (z.B. für vom Editor erzeugte Backup-dateien)
+* repositorspezifische Einstellung
+* repositorspezifische Einstellung, die mit eingecheckt wird
+
+### Definieren, wo die benutzerspezifische Einstellung liegt
+>git config --global core.excludesfile ~/.gitignore
+
+### Repositorspezifische Einstellungen liegen unter
+./git/info/exclude
+
+### Nachträgliches Ignorieren
+Da Dateien, die nachträglich ignoriert werden bereits getrackt werden,
+müssen diese mit rm aus dem _Index_ entfernt werden.
+
+Bsp: Datei soll nur aus dem Index, aber nicht von der Festplatte gelöscht werden
+>git rm --cached irrelevant.pdf
+
+### Git add für ignorierte Dateien
+Git weigert sich ohne die Option _-f_ ignorierte Dateien zu tracken
+>git add -f irrelevant.pdf
+
+### Git Ignore-Syntax
