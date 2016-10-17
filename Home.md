@@ -1,4 +1,4 @@
-# Welcome to the git-commands wiki!
+# git-commands ist als kleine Merkhilfe für nützliche GIT-Befehle gedacht!
 
 >git config --global user.name "frank barthold"
 
