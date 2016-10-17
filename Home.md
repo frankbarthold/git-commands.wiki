@@ -88,4 +88,28 @@ Bsp: Datei soll nur aus dem Index, aber nicht von der Festplatte gelöscht werde
 Git weigert sich ohne die Option _-f_ ignorierte Dateien zu tracken
 >git add -f irrelevant.pdf
 
+### Nicht getrackte Dateien (ignorierte, unbekannte) löschen
+>git clean
+
+Vorab prüfen, welche Dateien gelöscht würden
+>git clean --dry-run (kurz: -n)
+
+Aus Sicherheitsgründen weigert git clean etwas zu löschen ohne die Option --force bzw. -f
+>git clean --force (kurz: -f)
+
+Standardmäßig löscht git nur _unbekannte Dateien_ (keine Verzeichnisse, und nicht was auf der ignore-Liste steht.
+
+Nur ignorierte Dateien löschen (großes X)
+>git clean -fX
+
+Ignorierte und unbekannte Dateien löschen (kleines x)
+>git clean -fx
+
+Wenn auch Verezichnisse gelöscht werden sollen -d
+>git clean -fd
+
+Löschen von Dateien und Verzeichnissen, die ignoriert oder unbekannt -fdx
+>git clean -fdx
+
+
 ### Git Ignore-Syntax
