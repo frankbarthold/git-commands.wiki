@@ -113,3 +113,13 @@ Löschen von Dateien und Verzeichnissen, die ignoriert oder unbekannt -fdx
 
 
 ### Git Ignore-Syntax
+
+* Leerzeilen haben keinen Effekt und können zur Strukturierung verwendet werden
+* Kommentarzeilen, die mit # beginnen, haben keinen Effekt
+* Ausdrücke, die mit ! beginnen werden als Negation gewertet
+* Ausdrücke, die mit / enden, werden als Vzs gewertet, d.h. _man/_ ignoriert Verzeichnisse mit dem Namen _man_, aber nicht gleichnamige Dateien oder Symlinks
+* Ausdrücke, die **kein /** enthalten, werden als Shell-Glob für das aktuelle und alle Untervzsse gewertet. Der Ausdruck *.zip im Root-Vzs des git-projektes erfasst alle zip-Dateien in allen Unterverzeichnissen
+* Der Ausdruck ** umfasst null oder mehr Dateien und Vzsse.
+t/**/*.txt erfasst sowohl t/data/set1/store.txt als auch t/README.txt
+* Ansonsten wird das Muster als Shell-Glob gewertet, d.h. das Muster doc/*.html erfasst doc/index.html, aber nicht doc/html/index.html
+* Ausdrücke die mit / beginnen, sind an den Pfad gebunden. Der Ausdruck /*.txt erfasst /README.txt, aber nicht /doku/README.txt
